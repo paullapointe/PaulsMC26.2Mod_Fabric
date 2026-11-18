@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "paulsmod:block/ctree3_5"
+    },
+    "facing=south": {
+      "model": "paulsmod:block/ctree3_5",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "paulsmod:block/ctree3_5",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "paulsmod:block/ctree3_5",
+      "y": 90
+    }
+  }
+}

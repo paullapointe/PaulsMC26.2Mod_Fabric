@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "paulsmod:block/lattice_dome"
+    },
+    "facing=south": {
+      "model": "paulsmod:block/lattice_dome",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "paulsmod:block/lattice_dome",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "paulsmod:block/lattice_dome",
+      "y": 90
+    }
+  }
+}
