@@ -508,6 +508,29 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("blocks")
                         .save(output);
 
+                shaped(RecipeCategory.MISC, ModBlocks.LATTICE_DOME)
+                        .pattern("  R")
+                        .pattern("RR ")
+                        .pattern("R  ")
+                        .define('R', Items.STICK)
+                        .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                        .group("blocks")
+                        .save(output);
+
+                shaped(RecipeCategory.MISC, ModBlocks.SOLID_ARCH)
+                        .pattern(" RR")
+                        .pattern("RR ")
+                        .pattern("R  ")
+                        .define('R', Items.DIORITE)
+                        .unlockedBy(getHasName(Items.DIORITE), has(Items.DIORITE))
+                        .group("blocks")
+                        .save(output);
+
+                shapeless(RecipeCategory.MISC, ModBlocks.SOLID_DOME, 1)
+                        .requires(ModBlocks.SOLID_ARCH,1)
+                        .unlockedBy(getHasName(ModBlocks.SOLID_ARCH), has(ModBlocks.SOLID_ARCH))
+                        .group("tools").save(output);
+
                 shapeless(RecipeCategory.MISC, ModBlocks.MOSAIC_1_1, 1)
                         .requires(Blocks.COBBLED_DEEPSLATE,1)
                         .requires(Items.EMERALD,1)

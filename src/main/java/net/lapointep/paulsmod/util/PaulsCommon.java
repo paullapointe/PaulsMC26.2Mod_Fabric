@@ -289,7 +289,8 @@ public class PaulsCommon {
         }
     }
 
-    public static void trackPlayers(Level level, HashMap<ServerPlayer, GameType> trackedPlayers, AABB warningZone, boolean changeModes, String owner, String welcome, String goodbye) {
+    public static boolean trackPlayers(Level level, HashMap<ServerPlayer, GameType> trackedPlayers, AABB warningZone, boolean changeModes, String owner, String welcome, String goodbye) {
+        boolean ownerIsHome = false;
         List<ServerPlayer> playersInZone = level.getEntitiesOfClass(ServerPlayer.class, warningZone);
         
         for (ServerPlayer player : playersInZone) {
@@ -297,8 +298,11 @@ public class PaulsCommon {
                 trackedPlayers.put(player, player.gameMode.getGameModeForPlayer());
                 player.sendSystemMessage(Component.literal(welcome));
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 1.0f, 1.0f);
-                
-                if (changeModes && !player.getGameProfile().name().equals(owner)) {
+
+                if (player.getGameProfile().name().equals(owner)) {
+                    ownerIsHome = true;
+                }
+                else if (changeModes) {
                     player.setGameMode(GameType.ADVENTURE);
                 }
             }
@@ -308,6 +312,11 @@ public class PaulsCommon {
         while (it.hasNext()) {
             Map.Entry<ServerPlayer, GameType> entry = it.next();
             ServerPlayer player = entry.getKey();
+
+            if (player.getGameProfile().name().equals(owner)) {
+                ownerIsHome = true;
+            }
+
             if (!playersInZone.contains(player)) {
                 player.sendSystemMessage(Component.literal(goodbye));
                 if (changeModes && !player.getGameProfile().name().equals(owner)) {
@@ -316,6 +325,8 @@ public class PaulsCommon {
                 it.remove();
             }
         }
+
+        return ownerIsHome;
     }
 
     public static BlockPos FindStructureMatching(ServerLevel level, String structureName, BlockPos originPos) {

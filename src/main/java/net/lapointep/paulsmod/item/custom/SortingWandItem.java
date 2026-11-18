@@ -65,8 +65,12 @@ public class SortingWandItem extends Item {
                 getStoredBlockPos(stack).ifPresent(sorterPos -> {
                     if (level.getBlockEntity(sorterPos) instanceof SorterBlockEntity sorter) {
                         PaulsCommon.ItemTypes selectedType = getSelectedItemType(stack);
-                        sorter.addBlockPosForItemType(selectedType, clickedPos);
-                        player.sendSystemMessage(Component.literal("Added " + selectedType + " position: " + clickedPos.toShortString()));
+                        if (sorter.addBlockPosForItemType(selectedType, clickedPos)) {
+                            player.sendSystemMessage(Component.literal("Added " + selectedType + " position: " + clickedPos.toShortString()));
+                        }
+                        else {
+                            player.sendSystemMessage(Component.literal("Removed " + selectedType + " position: " + clickedPos.toShortString()));
+                        }
                     }
                 });
                 return InteractionResult.SUCCESS;

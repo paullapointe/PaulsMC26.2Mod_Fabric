@@ -118,6 +118,37 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.FRAMED_WINDOW);
 
                         output.accept(ModBlocks.LATTICE_ARCH);
+                        output.accept(ModBlocks.LATTICE_DOME);
+                        output.accept(ModBlocks.SOLID_DOME);
+                        output.accept(ModBlocks.SOLID_ARCH);
+
+                        output.accept(ModBlocks.GTREE1);
+                        output.accept(ModBlocks.GTREE2);
+                        output.accept(ModBlocks.GTREE2_5);
+                        output.accept(ModBlocks.GTREE3);
+                        output.accept(ModBlocks.GTREE3_5);
+                        output.accept(ModBlocks.GLEAVES);
+
+                        output.accept(ModBlocks.STREE1);
+                        output.accept(ModBlocks.STREE2);
+                        output.accept(ModBlocks.STREE2_5);
+                        output.accept(ModBlocks.STREE3);
+                        output.accept(ModBlocks.STREE3_5);
+                        output.accept(ModBlocks.SLEAVES);
+
+                        output.accept(ModBlocks.RTREE1);
+                        output.accept(ModBlocks.RTREE2);
+                        output.accept(ModBlocks.RTREE2_5);
+                        output.accept(ModBlocks.RTREE3);
+                        output.accept(ModBlocks.RTREE3_5);
+                        output.accept(ModBlocks.RLEAVES);
+
+                        output.accept(ModBlocks.CTREE1);
+                        output.accept(ModBlocks.CTREE2);
+                        output.accept(ModBlocks.CTREE2_5);
+                        output.accept(ModBlocks.CTREE3);
+                        output.accept(ModBlocks.CTREE3_5);
+                        output.accept(ModBlocks.CLEAVES);
 
                         output.accept(ModBlocks.BIG_DI_PILLAR);
                         output.accept(ModBlocks.BIG_AN_PILLAR);

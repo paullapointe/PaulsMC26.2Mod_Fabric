@@ -282,7 +282,8 @@ public class SorterBlockEntity extends BlockEntity implements WorldlyContainer, 
         }
     }
 
-    public void addBlockPosForItemType(PaulsCommon.ItemTypes type, BlockPos pos) {
+    public boolean addBlockPosForItemType(PaulsCommon.ItemTypes type, BlockPos pos) {
+        boolean added = false;
         if (type == PaulsCommon.ItemTypes.All) {
             itemTypePositions.clear();
         }
@@ -295,14 +296,17 @@ public class SorterBlockEntity extends BlockEntity implements WorldlyContainer, 
             positions.remove(pos);
         } else {
             positions.add(pos);
+            added = true;
         }
-
+        /*
         PaulsMod.LOGGER.info("Sorter positions updated. Current mapping:");
         itemTypePositions.forEach((itemType, posList) -> {
             if (!posList.isEmpty()) {
                 PaulsMod.LOGGER.info("  {}: {}", itemType, posList.stream().map(BlockPos::toShortString).toList());
             }
         });
+        */
+        return added;
     }
 
     private void sortItems() {

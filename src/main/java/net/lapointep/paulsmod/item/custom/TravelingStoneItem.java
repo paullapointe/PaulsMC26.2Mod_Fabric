@@ -1,6 +1,7 @@
 package net.lapointep.paulsmod.item.custom;
 
 import net.lapointep.paulsmod.block.ModBlocks;
+import net.lapointep.paulsmod.block.entity.HearthBlockEntity;
 import net.lapointep.paulsmod.block.entity.TeleporterBlockEntity;
 import net.lapointep.paulsmod.util.Destination;
 import net.minecraft.core.BlockPos;
@@ -79,6 +80,19 @@ public class TravelingStoneItem extends Item {
                         return InteractionResult.SUCCESS;
                     }
                 }
+
+                if (state.is(ModBlocks.HEARTH)) {
+                    BlockEntity blockEntity = level.getBlockEntity(pos);
+                    if (blockEntity instanceof HearthBlockEntity hearthBlockEntity) {
+                        getDestination(stack).ifPresent(dest -> {
+                            hearthBlockEntity.setDestination(dest);
+                            player.sendSystemMessage(Component.translatable("item.paulsmod.hearth.destination_set",
+                                    dest.getPos().getX(), dest.getPos().getY(), dest.getPos().getZ(), dest.getDimension().identifier().toString()));
+                        });
+                        return InteractionResult.SUCCESS;
+                    }
+                }
+
                 saveDestination(stack, pos, level.dimension(), player);
             }
             return InteractionResult.SUCCESS;

@@ -31,7 +31,6 @@ public class ModModelProvider extends FabricModelProvider {
         //blockModelGenerators.createNonTemplateModelBlock(ModBlocks.HOOK);
         blockModelGenerators.createTrivialCube(ModBlocks.SPAWNER);
 
-        //blockModelGenerators.createNonTemplateModelBlock(ModBlocks.BIG_DI_PILLAR);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PILLAR1);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PILLAR2);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PILLAR3);

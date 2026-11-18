@@ -3,9 +3,18 @@ package net.lapointep.paulsmod.block.custom;
 import com.mojang.serialization.MapCodec;
 import net.lapointep.paulsmod.block.entity.HearthBlockEntity;
 import net.lapointep.paulsmod.block.entity.ModBlockEntities;
+import net.lapointep.paulsmod.util.Destination;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -15,6 +24,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
@@ -26,6 +37,7 @@ public class HearthBlock extends BaseEntityBlock {
     public static final int MAX_STATE = 2;
     public static final MapCodec<HearthBlock> CODEC = simpleCodec(HearthBlock::new);
     public static final IntegerProperty STATE = IntegerProperty.create("state", 0, MAX_STATE);
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
@@ -34,12 +46,12 @@ public class HearthBlock extends BaseEntityBlock {
 
     public HearthBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(STATE, 0));
+        this.registerDefaultState(this.stateDefinition.any().setValue(STATE, 0).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(STATE);
+        builder.add(STATE, POWERED);
     }
 
     @Override
@@ -68,7 +80,26 @@ public class HearthBlock extends BaseEntityBlock {
                 if (placer != null) {
                     hearthBlockEntity.setPlacerName(placer.getName().getString());
                 }
+                CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
+                if (customData != null) {
+                    CompoundTag nbt = customData.copyTag();
+                    if (nbt.contains("x") && nbt.contains("y") && nbt.contains("z") && nbt.contains("dim")) {
+                        BlockPos targetPos = new BlockPos(nbt.getIntOr("x", 0), nbt.getIntOr("y", 0), nbt.getIntOr("z", 0));
+                        ResourceKey<Level> targetDim = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbt.getStringOr("dim", "minecraft:overworld")));
+                        hearthBlockEntity.setDestination(new Destination(targetPos, targetDim));
+                    }
+                }
             }
         }
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return state.getValue(POWERED) ? 15 : 0;
     }
 }

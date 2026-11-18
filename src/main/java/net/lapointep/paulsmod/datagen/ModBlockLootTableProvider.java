@@ -62,6 +62,37 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.ROUND_FRAMED_WINDOW);
 
         dropSelf(ModBlocks.LATTICE_ARCH);
+        dropSelf(ModBlocks.LATTICE_DOME);
+        dropSelf(ModBlocks.SOLID_DOME);
+        dropSelf(ModBlocks.SOLID_ARCH);
+
+        dropSelf(ModBlocks.GTREE1);
+        dropSelf(ModBlocks.GTREE2);
+        dropSelf(ModBlocks.GTREE2_5);
+        dropSelf(ModBlocks.GTREE3);
+        dropSelf(ModBlocks.GTREE3_5);
+        dropSelf(ModBlocks.GLEAVES);
+
+        dropSelf(ModBlocks.STREE1);
+        dropSelf(ModBlocks.STREE2);
+        dropSelf(ModBlocks.STREE2_5);
+        dropSelf(ModBlocks.STREE3);
+        dropSelf(ModBlocks.STREE3_5);
+        dropSelf(ModBlocks.SLEAVES);
+
+        dropSelf(ModBlocks.RTREE1);
+        dropSelf(ModBlocks.RTREE2);
+        dropSelf(ModBlocks.RTREE2_5);
+        dropSelf(ModBlocks.RTREE3);
+        dropSelf(ModBlocks.RTREE3_5);
+        dropSelf(ModBlocks.RLEAVES);
+
+        dropSelf(ModBlocks.CTREE1);
+        dropSelf(ModBlocks.CTREE2);
+        dropSelf(ModBlocks.CTREE2_5);
+        dropSelf(ModBlocks.CTREE3);
+        dropSelf(ModBlocks.CTREE3_5);
+        dropSelf(ModBlocks.CLEAVES);
 
         dropSelf(ModBlocks.BIG_DI_PILLAR);
         dropSelf(ModBlocks.BIG_AN_PILLAR);

@@ -51,6 +51,9 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.FRAMED_WINDOW.builtInRegistryHolder().key())
 
                 .add(ModBlocks.LATTICE_ARCH.builtInRegistryHolder().key())
+                .add(ModBlocks.LATTICE_DOME.builtInRegistryHolder().key())
+                .add(ModBlocks.SOLID_DOME.builtInRegistryHolder().key())
+                .add(ModBlocks.SOLID_ARCH.builtInRegistryHolder().key())
 
                 .add(ModBlocks.BIG_DS_PILLAR.builtInRegistryHolder().key())
                 .add(ModBlocks.BIG_DI_PILLAR.builtInRegistryHolder().key())

@@ -25,12 +25,43 @@ public class ModBlocks {
     public static final Block FRAMED_WINDOW = registerBlock("framed_window",properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.GLASS)));
     public static final Block ROUND_FRAMED_WINDOW = registerBlock("round_framed_window",properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.GLASS)));
 
-    public static final Block LATTICE_ARCH = registerBlock("lattice_arch",properties -> new LatticeArchBlock(properties.strength(2f).noOcclusion().sound(SoundType.WOOD)));
+    public static final Block LATTICE_ARCH = registerBlock("lattice_arch",properties -> new CommonBlock(properties.strength(2f).noOcclusion().sound(SoundType.WOOD)));
+    public static final Block LATTICE_DOME = registerBlock("lattice_dome",properties -> new CommonBlock(properties.strength(2f).noOcclusion().sound(SoundType.WOOD)));
+    public static final Block SOLID_DOME = registerBlock("solid_dome",properties -> new CommonBlock(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
+    public static final Block SOLID_ARCH = registerBlock("solid_arch",properties -> new CommonBlock(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
 
     public static final Block BIG_DI_PILLAR = registerBlock("big_pillar",properties -> new BigDiPillarBlock(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
     public static final Block BIG_GR_PILLAR = registerBlock("granite_big_pillar",properties -> new BigDiPillarBlock(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
     public static final Block BIG_AN_PILLAR = registerBlock("andesite_big_pillar",properties -> new BigDiPillarBlock(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
     public static final Block BIG_DS_PILLAR = registerBlock("big_ds_pillar",properties -> new BigDiPillarBlock(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
+
+    public static final Block GTREE1   = registerBlock("gtree1",properties -> new Tree(Tree.TreeType.GOLD, Tree.TreePart.TRUNK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block GTREE2   = registerBlock("gtree2",properties -> new Tree(Tree.TreeType.GOLD, Tree.TreePart.LARGE_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block GTREE2_5 = registerBlock("gtree2_5",properties -> new Tree(Tree.TreeType.GOLD, Tree.TreePart.LARGE_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block GTREE3   = registerBlock("gtree3",properties -> new Tree(Tree.TreeType.GOLD, Tree.TreePart.MEDIUM_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block GTREE3_5 = registerBlock("gtree3_5",properties -> new Tree(Tree.TreeType.GOLD, Tree.TreePart.MEDIUM_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block GLEAVES  = registerBlock("gleaves", properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.CHERRY_LEAVES).lightLevel(state->15)), true);
+
+    public static final Block STREE1   = registerBlock("stree1",properties -> new Tree(Tree.TreeType.SILVER, Tree.TreePart.TRUNK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block STREE2   = registerBlock("stree2",properties -> new Tree(Tree.TreeType.SILVER, Tree.TreePart.LARGE_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block STREE2_5 = registerBlock("stree2_5",properties -> new Tree(Tree.TreeType.SILVER, Tree.TreePart.LARGE_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block STREE3   = registerBlock("stree3",properties -> new Tree(Tree.TreeType.SILVER, Tree.TreePart.MEDIUM_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block STREE3_5 = registerBlock("stree3_5",properties -> new Tree(Tree.TreeType.SILVER, Tree.TreePart.MEDIUM_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block SLEAVES  = registerBlock("sleaves", properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.CHERRY_LEAVES).lightLevel(state->15)), true);
+
+    public static final Block RTREE1   = registerBlock("rtree1",properties -> new Tree(Tree.TreeType.GODS, Tree.TreePart.TRUNK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block RTREE2   = registerBlock("rtree2",properties -> new Tree(Tree.TreeType.GODS, Tree.TreePart.LARGE_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block RTREE2_5 = registerBlock("rtree2_5",properties -> new Tree(Tree.TreeType.GODS, Tree.TreePart.LARGE_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block RTREE3   = registerBlock("rtree3",properties -> new Tree(Tree.TreeType.GODS, Tree.TreePart.MEDIUM_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block RTREE3_5 = registerBlock("rtree3_5",properties -> new Tree(Tree.TreeType.GODS, Tree.TreePart.MEDIUM_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE).lightLevel(state->15)));
+    public static final Block RLEAVES  = registerBlock( "rleaves", properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.CHERRY_LEAVES).lightLevel(state->15)), true);
+
+    public static final Block CTREE1   = registerBlock("ctree1",properties -> new Tree(Tree.TreeType.CURSED, Tree.TreePart.TRUNK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE)));
+    public static final Block CTREE2   = registerBlock("ctree2",properties -> new Tree(Tree.TreeType.CURSED, Tree.TreePart.LARGE_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE)));
+    public static final Block CTREE2_5 = registerBlock("ctree2_5",properties -> new Tree(Tree.TreeType.CURSED, Tree.TreePart.LARGE_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE)));
+    public static final Block CTREE3   = registerBlock("ctree3",properties -> new Tree(Tree.TreeType.CURSED, Tree.TreePart.MEDIUM_BRANCH, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE)));
+    public static final Block CTREE3_5 = registerBlock("ctree3_5",properties -> new Tree(Tree.TreeType.CURSED, Tree.TreePart.MEDIUM_BRANCH_FORK, properties.strength(3f, 3600000.0f).noOcclusion().sound(SoundType.STONE)));
+    public static final Block CLEAVES  = registerBlock( "cleaves", properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.CHERRY_LEAVES)), true);
 
     public static final Block PILLAR1 = registerBlock("pillar1",properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));
     public static final Block PILLAR2 = registerBlock("pillar2",properties -> new Block(properties.strength(3f).noOcclusion().sound(SoundType.STONE)));

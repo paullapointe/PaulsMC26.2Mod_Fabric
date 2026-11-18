@@ -22,6 +22,20 @@
   "item.paulsmod.present": "Present",
   "item.paulsmod.barrier": "Barrier",
 
+  "block.paulsmod.stree1": "Telperion",
+  "block.paulsmod.stree2": "Telperion",
+  "block.paulsmod.stree2_5": "Telperion",
+  "block.paulsmod.stree3": "Telperion",
+  "block.paulsmod.stree3_5": "Telperion",
+  "block.paulsmod.sleaves": "Leaves of Telperion",
+
+  "block.paulsmod.gtree1": "Laurelin",
+  "block.paulsmod.gtree2": "Laurelin",
+  "block.paulsmod.gtree2_5": "Laurelin",
+  "block.paulsmod.gtree3": "Laurelin",
+  "block.paulsmod.gtree3_5": "Laurelin",
+  "block.paulsmod.gleaves": "Leaves of Laurelin",
+
   "item.paulsmod.wrench": "Wrench",
   "item.paulsmod.bandage": "Bandage",
   "item.paulsmod.one_ring": "One Ring",
@@ -40,6 +54,7 @@
   "item.paulsmod.teleporter_arrow.destination_set": "Arrow destination set to %s, %s, %s in %s",
   "item.paulsmod.teleporter_arrow.tooltip": "Destination: %s, %s, %s",
   "item.paulsmod.teleporter.destination_set": "Teleporter destination set to %s, %s, %s in %s",
+  "item.paulsmod.hearth.destination_set": "Hearth destination set to %s, %s, %s in %s",
   "item.paulsmod.traveling_stone": "Traveling Stone",
   "item.paulsmod.traveling_stone.destination_set": "Destination set to %s, %s, %s in %s",
   "item.paulsmod.guide_stone.destination_set": "Destination set",
