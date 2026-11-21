@@ -2,10 +2,13 @@ package net.lapointep.paulsmod.item.custom;
 
 import net.lapointep.paulsmod.access.SpectatorDataHolder;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AirItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -23,7 +26,13 @@ public class OneRingItem extends Item {
         }
 
         if (player instanceof ServerPlayer serverPlayer) {
-            toggleGameMode(serverPlayer);
+            if (player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+                toggleGameMode(serverPlayer);
+            }
+            else {
+                player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                serverPlayer.causeFallDamage(8,1, serverPlayer.damageSources().playerAttack(serverPlayer) );
+            }
         }
 
         return InteractionResult.SUCCESS;

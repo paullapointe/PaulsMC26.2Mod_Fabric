@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -23,6 +24,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+
+import static net.lapointep.paulsmod.item.custom.OneRingItem.toggleGameMode;
 
 public class FHammerItem extends Item {
     public FHammerItem(Properties properties) {
@@ -68,6 +71,13 @@ public class FHammerItem extends Item {
         if (level.isClientSide()) { return InteractionResult.SUCCESS; }
         if (level instanceof ServerLevel serverLevel) {
             if (player != null) {
+
+                if (!player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+                    player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    player.causeFallDamage(8,1, player.damageSources().playerAttack(player) );
+                    return InteractionResult.SUCCESS;
+                }
+
                 if (player.isSecondaryUseActive()) {
                     Direction facing = player.getDirection();
                     Direction side1 = (facing.getAxis() == Direction.Axis.Y) ? Direction.EAST : facing.getClockWise();
