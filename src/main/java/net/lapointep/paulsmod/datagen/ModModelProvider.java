@@ -7,6 +7,7 @@ import net.lapointep.paulsmod.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.world.item.equipment.ArmorMaterials;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricPackOutput output) {
@@ -128,5 +129,22 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.FLORIN, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.WRAPPING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CLAY_PLATE, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.declareCustomModelItem(ModItems.S_HELMET);
+        itemModelGenerators.declareCustomModelItem(ModItems.G_HELMET);
+        itemModelGenerators.declareCustomModelItem(ModItems.C_HELMET);
+
+        itemModelGenerators.declareCustomModelItem(ModItems.S_CHESTPLATE);
+        itemModelGenerators.declareCustomModelItem(ModItems.G_CHESTPLATE);
+        itemModelGenerators.declareCustomModelItem(ModItems.C_CHESTPLATE);
+
+        itemModelGenerators.declareCustomModelItem(ModItems.S_LEGGINGS);
+        itemModelGenerators.declareCustomModelItem(ModItems.G_LEGGINGS);
+        itemModelGenerators.declareCustomModelItem(ModItems.C_LEGGINGS);
+
+        itemModelGenerators.declareCustomModelItem(ModItems.S_BOOTS);
+        itemModelGenerators.declareCustomModelItem(ModItems.G_BOOTS);
+        itemModelGenerators.declareCustomModelItem(ModItems.C_BOOTS);
+
     }
 }

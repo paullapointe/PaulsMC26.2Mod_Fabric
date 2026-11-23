@@ -53,5 +53,22 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.SHOVELS).add(ModItems.getRK(ModItems.FHAMMER));
         tag(ItemTags.AXES).add(ModItems.getRK(ModItems.FHAMMER));
         tag(ItemTags.HOES).add(ModItems.getRK(ModItems.FHAMMER));
+
+        // Armor
+        tag(ItemTags.HEAD_ARMOR).add(ModItems.getRK(ModItems.S_HELMET));
+        tag(ItemTags.HEAD_ARMOR).add(ModItems.getRK(ModItems.G_HELMET));
+        tag(ItemTags.HEAD_ARMOR).add(ModItems.getRK(ModItems.C_HELMET));
+
+        tag(ItemTags.CHEST_ARMOR).add(ModItems.getRK(ModItems.S_CHESTPLATE));
+        tag(ItemTags.CHEST_ARMOR).add(ModItems.getRK(ModItems.G_CHESTPLATE));
+        tag(ItemTags.CHEST_ARMOR).add(ModItems.getRK(ModItems.C_CHESTPLATE));
+
+        tag(ItemTags.LEG_ARMOR).add(ModItems.getRK(ModItems.S_LEGGINGS));
+        tag(ItemTags.LEG_ARMOR).add(ModItems.getRK(ModItems.G_LEGGINGS));
+        tag(ItemTags.LEG_ARMOR).add(ModItems.getRK(ModItems.C_LEGGINGS));
+
+        tag(ItemTags.FOOT_ARMOR).add(ModItems.getRK(ModItems.S_BOOTS));
+        tag(ItemTags.FOOT_ARMOR).add(ModItems.getRK(ModItems.G_BOOTS));
+        tag(ItemTags.FOOT_ARMOR).add(ModItems.getRK(ModItems.C_BOOTS));
     }
 }

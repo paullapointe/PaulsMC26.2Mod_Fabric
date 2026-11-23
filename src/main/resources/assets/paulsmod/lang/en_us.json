@@ -259,6 +259,8 @@
   "enchantment.paulsmod.torch_effect": "Fax magica",
   "enchantment.paulsmod.heal_effect": "Cura amicum",
   "enchantment.paulsmod.noflame_effect": "Extingue",
-  "enchantment.paulsmod.fear": "Timor"
+  "enchantment.paulsmod.fear": "Timor",
+
+  "item.paulsmod.shelmet": "Morgoth's Crown"
 
 }

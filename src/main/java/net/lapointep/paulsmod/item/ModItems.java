@@ -18,6 +18,7 @@ import net.lapointep.paulsmod.item.custom.*;
     // TODO: Verify registration for FlorinItem with texture florin.png
     // TODO: Verify registration for TravelingStoneItem with texture travelling_stone.png
     // TODO: Verify registration for TempPadItem with texture temp_pad.png
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.function.Function;
 
@@ -93,6 +96,22 @@ public class ModItems {
 
     public static final Item SCAMBLED_EGGS = registerItem("scrambled_eggs", properties -> new Item(properties.food(new FoodProperties(2, 1, false))));
 
+    public static final Item S_HELMET = registerItem("s_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));
+    public static final Item G_HELMET = registerItem("g_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));
+    public static final Item C_HELMET = registerItem("c_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));
+
+    public static final Item S_CHESTPLATE = registerItem("s_chestplate",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE)));
+    public static final Item G_CHESTPLATE = registerItem("g_chestplate",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE)));
+    public static final Item C_CHESTPLATE = registerItem("c_chestplate",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE)));
+
+    public static final Item S_LEGGINGS = registerItem("s_leggings",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.LEGGINGS)));
+    public static final Item G_LEGGINGS = registerItem("g_leggings",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.LEGGINGS)));
+    public static final Item C_LEGGINGS = registerItem("c_leggings",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.LEGGINGS)));
+
+    public static final Item S_BOOTS = registerItem("s_boots",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.BOOTS)));
+    public static final Item G_BOOTS = registerItem("g_boots",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.BOOTS)));
+    public static final Item C_BOOTS = registerItem("c_boots",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.BOOTS)));
+
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
         return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name),
                 function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name)))));
@@ -100,7 +119,7 @@ public class ModItems {
 
     public static void registerModItems() {
         net.lapointep.paulsmod.PaulsMod.LOGGER.info("Registering Mod Items for " + MOD_ID);
-
+/*
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
 
             output.accept(STAFF);
@@ -139,7 +158,7 @@ public class ModItems {
             output.accept(STICKYNOTE);
             output.accept(CAMO);
             output.accept(ModBlocks.LAVA_CORE);
-        });
+        });*/
     }
 
     public static ResourceKey<Item> getRK(Item item) {
