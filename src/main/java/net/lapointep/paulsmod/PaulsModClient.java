@@ -4,19 +4,21 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.lapointep.paulsmod.block.entity.ModBlockEntities;
 import net.lapointep.paulsmod.block.entity.renderer.*;
+import net.lapointep.paulsmod.client.model.HelmetModel;
+import net.lapointep.paulsmod.client.renderer.HelmetRenderLayer;
 import net.lapointep.paulsmod.menu.*;
 import net.lapointep.paulsmod.entity.ModEntities;
 import net.lapointep.paulsmod.entity.TeleporterArrowEntity;
 import net.lapointep.paulsmod.network.ModMessages;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.entity.ArrowRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.state.ArrowRenderState;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -50,6 +52,7 @@ public class PaulsModClient implements ClientModInitializer {
         // Block entity renderer registration
         BlockEntityRenderers.register(ModBlockEntities.PEDESTAL, PedestalBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.PLATE, PlateBlockEntityRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.GRILL, GrillBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.SPAWNER, SpawnerBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.HOOK, HookBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.ALTAR, AltarBlockEntityRenderer::new);
@@ -61,6 +64,18 @@ public class PaulsModClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.STORESHELF, StoreShelfBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.DISPLAYSHELF, DisplayShelfBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.CAMO, CamoBlockEntityRenderer::new);
+
+        EntityRenderers.register(ModEntities.TORCH_ENTITY, NoopRenderer::new);
+        ModelLayerRegistry.registerModelLayer(HelmetModel.LAYER_LOCATION, HelmetModel::createBodyLayer);
+
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register(
+            (entityType, entityRenderer, registrationHelper, context) -> {
+                if (entityRenderer instanceof LivingEntityRenderer livingRenderer) {
+                    if (livingRenderer.getModel() instanceof HumanoidModel) {
+                        registrationHelper.register(new HelmetRenderLayer(livingRenderer, context.getModelSet()));
+                    }
+                }
+            });
 
         // Other client-specific initialization
         toggleSpectatorKey = new KeyMapping(

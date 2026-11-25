@@ -41,6 +41,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.STATUE.builtInRegistryHolder().key())
                 .add(ModBlocks.PEDESTAL.builtInRegistryHolder().key())
                 .add(ModBlocks.PLATE.builtInRegistryHolder().key())
+                .add(ModBlocks.GRILL.builtInRegistryHolder().key())
                 .add(ModBlocks.HOOK.builtInRegistryHolder().key())
                 .add(ModBlocks.ALTAR.builtInRegistryHolder().key())
                 .add(ModBlocks.RIVER_ROCK.builtInRegistryHolder().key())

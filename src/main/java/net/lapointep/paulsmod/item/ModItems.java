@@ -94,6 +94,9 @@ public class ModItems {
     public static final Item BANDAGE = registerItem("bandage", BandageItem::new);
     public static final Item GLUE = registerItem("glue", Item::new);
 
+    public static final Item POT = registerItem("pot",Item::new);
+    public static final Item PAN = registerItem("pan",Item::new);
+
     public static final Item SCAMBLED_EGGS = registerItem("scrambled_eggs", properties -> new Item(properties.food(new FoodProperties(2, 1, false))));
 
     public static final Item S_HELMET = registerItem("s_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));

@@ -124,6 +124,7 @@ public class ModBlocks {
     public static final Block STATUE = registerBlock("statue",properties -> new StatueBlock(properties.strength(4f).noOcclusion()));
     public static final Block PEDESTAL = registerBlock("pedestal",properties -> new PedestalBlock(properties.strength(4f).noOcclusion()));
     public static final Block PLATE = registerBlock("plate",properties -> new PlateBlock(properties.strength(4f).noOcclusion()));
+    public static final Block GRILL = registerBlock("grill",properties -> new GrillBlock(properties.strength(4f).noOcclusion()));
     public static final Block SPAWNER = registerBlock("spawner",properties -> new SpawnerBlock(properties.strength(4f).noOcclusion()));
     public static final Block HOOK = registerBlock("hook",properties -> new HookBlock(properties.strength(4f).noOcclusion()));
     public static final Block ALTAR = registerBlock("alter", properties -> new AltarBlock(properties.strength(4f).noOcclusion()));

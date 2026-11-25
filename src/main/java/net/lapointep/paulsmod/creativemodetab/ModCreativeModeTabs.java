@@ -67,6 +67,7 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModBlocks.PEDESTAL);
                         output.accept(ModBlocks.PLATE);
+                        output.accept(ModBlocks.GRILL);
                         output.accept(ModItems.CLAY_PLATE);
                         output.accept(ModBlocks.HOOK);
                         output.accept(ModBlocks.ALTAR);
@@ -202,6 +203,20 @@ public class ModCreativeModeTabs {
 
                     }).build());
 
+    public static final CreativeModeTab PAULSMOD_TAB6 = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(net.lapointep.paulsmod.PaulsMod.MOD_ID, "pauls_mod_cooking"),
+            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.POT))
+                    .title(Component.translatable("creativemodetab.paulsmod.pauls_mods_blocks"))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.CLAY_PLATE);
+                        output.accept(ModBlocks.PLATE);
+                        output.accept(ModBlocks.GRILL);
+                        output.accept(ModBlocks.HOOK);
+                        output.accept(ModItems.POT);
+                        output.accept(ModItems.PAN);
+                        output.accept(ModItems.SCAMBLED_EGGS);
+
+    }).build());
 
     public static void registerModCreativeModeTabs() {
         net.lapointep.paulsmod.PaulsMod.LOGGER.info("Registering Creative Mode Tabs for " + net.lapointep.paulsmod.PaulsMod.MOD_ID);

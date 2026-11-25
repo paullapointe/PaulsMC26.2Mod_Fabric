@@ -39,6 +39,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.STATUE);
         dropSelf(ModBlocks.PEDESTAL);
         dropSelf(ModBlocks.PLATE);
+        dropSelf(ModBlocks.GRILL);
         dropSelf(ModBlocks.HOOK);
         dropSelf(ModBlocks.SPAWNER);
         dropSelf(ModBlocks.ALTAR);

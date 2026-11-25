@@ -22,6 +22,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.SORTER);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PEDESTAL);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PLATE);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.GRILL);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.ALTAR);
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.EXTRACTOR);
         // BREWER blockstate is manually defined in resources/assets/paulsmod/blockstates/brewer.json
@@ -129,6 +130,10 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.FLORIN, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.WRAPPING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CLAY_PLATE, ModelTemplates.FLAT_ITEM);
+
+
+        itemModelGenerators.declareCustomModelItem(ModItems.POT);
+        itemModelGenerators.declareCustomModelItem(ModItems.PAN);
 
         itemModelGenerators.declareCustomModelItem(ModItems.S_HELMET);
         itemModelGenerators.declareCustomModelItem(ModItems.G_HELMET);
