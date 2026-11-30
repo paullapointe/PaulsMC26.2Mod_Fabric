@@ -5,14 +5,18 @@ import net.lapointep.paulsmod.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -21,45 +25,49 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.ticks.ContainerSingleItem;
 import org.jspecify.annotations.Nullable;
 
 import static net.lapointep.paulsmod.block.entity.BrewerBlockEntity.MAX_COUNTER;
+import static net.lapointep.paulsmod.util.PaulsCommon.setFire;
 
 
-public class GrillBlockEntity extends BlockEntity implements ContainerSingleItem.BlockContainerSingleItem {
-    public NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
+public class GrillBlockEntity extends BlockEntity implements Container {
+    public NonNullList<ItemStack> inventory = NonNullList.withSize(2, ItemStack.EMPTY);
 
     public static final int FOOD_SLOT = 0;
     public static final int POT_SLOT = 1;
 
     BETicker ticker = new BETicker(MAX_COUNTER);
     int progress = 0;
-    int maxProgress = 5;
+    int maxProgress = 10;
 
     public GrillBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.GRILL, worldPosition, blockState);
     }
 
     @Override
-    public BlockEntity getContainerBlockEntity() {
-        return this;
+    public int getContainerSize() {
+        return this.inventory.size();
     }
 
     @Override
-    public ItemStack getTheItem() {
-        return inventory.getFirst();
+    public boolean isEmpty() {
+        for (ItemStack itemstack : this.inventory) {
+            if (!itemstack.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
-    public void setTheItem(ItemStack itemStack) {
-        inventory.set(0, itemStack.copyWithCount(1));
-        setChanged();
+    public ItemStack getItem(int slot) {
+        return inventory.get(slot);
     }
 
     @Override
     public ItemStack removeItem(int slot, int amount) {
-        ItemStack result = ContainerSingleItem.BlockContainerSingleItem.super.removeItem(slot, amount);
+        ItemStack result = ContainerHelper.removeItem(this.inventory, slot, amount);
         if (!result.isEmpty()) {
             setChanged();
         }
@@ -67,8 +75,28 @@ public class GrillBlockEntity extends BlockEntity implements ContainerSingleItem
     }
 
     @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return ContainerHelper.takeItem(this.inventory, slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        this.inventory.set(slot, stack);
+        if (stack.getCount() > this.getMaxStackSize()) {
+            stack.setCount(this.getMaxStackSize());
+        }
+        setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
+    }
+
+    @Override
     public void clearContent() {
-        inventory.set(0, ItemStack.EMPTY);
+        this.inventory.clear();
+        setChanged();
     }
 
     public void drops() {
@@ -112,10 +140,12 @@ public class GrillBlockEntity extends BlockEntity implements ContainerSingleItem
 
     public static void tick(Level level, BlockPos pos, BlockState state, GrillBlockEntity blockEntity) {
         if (level == null || level.isClientSide()) return;
-        blockEntity.tick(level, pos, state);
+        if (level instanceof ServerLevel) {
+            blockEntity.tick((ServerLevel) level, pos, state);
+        }
     }
 
-    public void tick(Level level, BlockPos pos, BlockState state) {
+    public void tick(ServerLevel level, BlockPos pos, BlockState state) {
         if (ticker.notReadyToRun()) {
             return;
         }
@@ -130,14 +160,20 @@ public class GrillBlockEntity extends BlockEntity implements ContainerSingleItem
             level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.0f, 1.0f);
             if (progress >= maxProgress) {
                 progress = 0;
-                // Convert the inpput item to output item
+                // Convert the input item to output item
                 ItemStack inputItem = inventory.get(FOOD_SLOT).copy();
                 int count = inputItem.getCount();
-                ItemStack outputItem = cookFood(inputItem);
-                outputItem.setCount(count);
-                inventory.set(FOOD_SLOT, outputItem);
-                setChanged();
-
+                if (inputItem.has(DataComponents.FOOD)) {
+                    ItemStack outputItem = cookFood(inputItem);
+                    outputItem.setCount(count);
+                    inventory.set(FOOD_SLOT, outputItem);
+                    setChanged();
+                }
+                else if (level.fuelValues().isFuel(inputItem)) {
+                    setFire(level, pos.above());
+                    inventory.set(FOOD_SLOT, new ItemStack(Items.CHARCOAL));
+                    setChanged();
+                }
             }
         }
     }
@@ -202,6 +238,6 @@ public class GrillBlockEntity extends BlockEntity implements ContainerSingleItem
             return new ItemStack(Items.LEATHER);
         }
 
-        return ItemStack.EMPTY;
+        return new ItemStack(Items.CHARCOAL);
     }
 }

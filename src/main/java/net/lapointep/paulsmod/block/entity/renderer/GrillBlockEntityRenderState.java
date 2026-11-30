@@ -8,5 +8,6 @@ public class GrillBlockEntityRenderState extends BlockEntityRenderState {
     public Level level;
     public float rotation;
 
-    final ItemStackRenderState itemStackRenderState = new ItemStackRenderState();
+    public final ItemStackRenderState foodItemStackRenderState = new ItemStackRenderState();
+    public final ItemStackRenderState potItemStackRenderState = new ItemStackRenderState();
 }

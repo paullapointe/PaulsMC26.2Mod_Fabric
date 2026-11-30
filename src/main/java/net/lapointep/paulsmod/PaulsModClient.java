@@ -66,8 +66,8 @@ public class PaulsModClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.CAMO, CamoBlockEntityRenderer::new);
 
         EntityRenderers.register(ModEntities.TORCH_ENTITY, NoopRenderer::new);
+/*
         ModelLayerRegistry.registerModelLayer(HelmetModel.LAYER_LOCATION, HelmetModel::createBodyLayer);
-
         LivingEntityRenderLayerRegistrationCallback.EVENT.register(
             (entityType, entityRenderer, registrationHelper, context) -> {
                 if (entityRenderer instanceof LivingEntityRenderer livingRenderer) {
@@ -76,7 +76,7 @@ public class PaulsModClient implements ClientModInitializer {
                     }
                 }
             });
-
+*/
         // Other client-specific initialization
         toggleSpectatorKey = new KeyMapping(
                 "key.paulsmod.toggle_spectator",

@@ -36,6 +36,22 @@
   "block.paulsmod.gtree3_5": "Laurelin",
   "block.paulsmod.gleaves": "Leaves of Laurelin",
 
+  "block.paulsmod.rtree1": "Weir Tree",
+  "block.paulsmod.rtree2": "Weir Tree",
+  "block.paulsmod.rtree2_5": "Weir Tree",
+  "block.paulsmod.rtree3": "Weir Tree",
+  "block.paulsmod.rtree3_5": "Weir Tree",
+  "block.paulsmod.rleaves": "Leaves of Weir Tree",
+
+  "block.paulsmod.ctree1": "Cursed Tree",
+  "block.paulsmod.ctree2": "Cursed Tree",
+  "block.paulsmod.ctree2_5": "Cursed Tree",
+  "block.paulsmod.ctree3": "Cursed Tree",
+  "block.paulsmod.ctree3_5": "Cursed Tree",
+  "block.paulsmod.cleaves": "Leaves of the Cursed Tree",
+
+  "block.paulsmod.grill": "Grill",
+
   "item.paulsmod.wrench": "Wrench",
   "item.paulsmod.bandage": "Bandage",
   "item.paulsmod.one_ring": "One Ring",
@@ -248,6 +264,7 @@
   "effect.paulsmod.lapis_cola_effect": "Love the experience!",
   "effect.paulsmod.torch_effect": "Torch",
   "effect.paulsmod.fear": "Fear",
+  "effect.paulsmod.double_health": "Double Health",
 
   "enchantment.paulsmod.enflame_effect": "Inflammatio",
   "enchantment.paulsmod.lightening_effect": "Fulgur",

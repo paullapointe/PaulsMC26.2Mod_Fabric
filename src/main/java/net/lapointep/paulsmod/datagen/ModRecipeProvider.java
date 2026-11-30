@@ -664,6 +664,38 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
                         .group("tools").save(output);
 
+                shaped(RecipeCategory.MISC, ModItems.POT)
+                        .pattern("   ")
+                        .pattern(" BI")
+                        .pattern(" C ")
+                        .define('B', Items.BUCKET)
+                        .define('I', Items.IRON_INGOT)
+                        .define('C', Items.COPPER_INGOT)
+                        .unlockedBy(getHasName(Items.BUCKET), has(Items.BUCKET))
+                        .group("blocks")
+                        .save(output);
+
+                shaped(RecipeCategory.MISC, ModItems.PAN)
+                        .pattern("   ")
+                        .pattern(" II")
+                        .pattern(" C ")
+                        .define('I', Items.IRON_INGOT)
+                        .define('C', Items.COPPER_INGOT)
+                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                        .group("blocks")
+                        .save(output);
+
+                shaped(RecipeCategory.MISC, ModBlocks.GRILL)
+                        .pattern("   ")
+                        .pattern("CCC")
+                        .pattern("I I")
+                        .define('I', Items.IRON_INGOT)
+                        .define('C', Items.COPPER_INGOT)
+                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                        .group("blocks")
+                        .save(output);
+
+
                 /*
 
                 List<ItemLike> FLUORITE_SMELTABLES = List.of(ModItems.RAW_FLUORITE, ModBlocks.FLUORITE_ORE, ModBlocks.FLUORITE_DEEPSLATE_ORE,

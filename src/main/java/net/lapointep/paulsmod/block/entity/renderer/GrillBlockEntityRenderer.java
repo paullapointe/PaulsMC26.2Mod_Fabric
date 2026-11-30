@@ -34,22 +34,36 @@ public class GrillBlockEntityRenderer implements BlockEntityRenderer<GrillBlockE
 
         state.level = blockEntity.getLevel();
 
-        itemModelResolver.updateForTopItem(state.itemStackRenderState,
-                blockEntity.getTheItem(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
+        itemModelResolver.updateForTopItem(state.foodItemStackRenderState,
+                blockEntity.getItem(GrillBlockEntity.FOOD_SLOT), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
+
+        itemModelResolver.updateForTopItem(state.potItemStackRenderState,
+                blockEntity.getItem(GrillBlockEntity.POT_SLOT), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
     }
 
     @Override
     public void submit(GrillBlockEntityRenderState state, PoseStack poseStack,
                        SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
-        poseStack.pushPose();
 
-        poseStack.translate(0.5f, 0.25f, 0.5f);
-        poseStack.scale(0.5f, 0.5f, 0.5f);
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90.0f));
+        float yOffset = 0.45f;
+        // Render pot
+        if (!state.potItemStackRenderState.isEmpty()) {
+            poseStack.pushPose();
+            poseStack.translate(0.5f, yOffset, 0.5f);
+            poseStack.scale(0.6f, 0.6f, 0.6f);
+            state.potItemStackRenderState.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            poseStack.popPose();
+          //  yOffset = yOffset + 0.10f;
+        }
 
-        state.itemStackRenderState.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
-
-
-        poseStack.popPose();
+        // Render food
+        if (!state.foodItemStackRenderState.isEmpty()) {
+            poseStack.pushPose();
+            poseStack.translate(0.5f, 0.25f, 0.5f);
+            poseStack.scale(0.5f, 0.5f, 0.5f);
+            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0f));
+            state.foodItemStackRenderState.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            poseStack.popPose();
+        }
     }
 }

@@ -99,21 +99,21 @@ public class ModItems {
 
     public static final Item SCAMBLED_EGGS = registerItem("scrambled_eggs", properties -> new Item(properties.food(new FoodProperties(2, 1, false))));
 
-    public static final Item S_HELMET = registerItem("s_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));
-    public static final Item G_HELMET = registerItem("g_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));
-    public static final Item C_HELMET = registerItem("c_helmet",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)));
+    public static final Item S_HELMET = registerItem("s_helmet",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.S_ARMOR, ArmorType.HELMET)));
+    public static final Item G_HELMET = registerItem("g_helmet",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.G_ARMOR, ArmorType.HELMET)));
+    public static final Item C_HELMET = registerItem("c_helmet",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.C_ARMOR, ArmorType.HELMET)));
 
-    public static final Item S_CHESTPLATE = registerItem("s_chestplate",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE)));
-    public static final Item G_CHESTPLATE = registerItem("g_chestplate",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE)));
-    public static final Item C_CHESTPLATE = registerItem("c_chestplate",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE)));
+    public static final Item S_CHESTPLATE = registerItem("s_chestplate",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.S_ARMOR, ArmorType.CHESTPLATE)));
+    public static final Item G_CHESTPLATE = registerItem("g_chestplate",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.G_ARMOR, ArmorType.CHESTPLATE)));
+    public static final Item C_CHESTPLATE = registerItem("c_chestplate",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.C_ARMOR, ArmorType.CHESTPLATE)));
 
-    public static final Item S_LEGGINGS = registerItem("s_leggings",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.LEGGINGS)));
-    public static final Item G_LEGGINGS = registerItem("g_leggings",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.LEGGINGS)));
-    public static final Item C_LEGGINGS = registerItem("c_leggings",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.LEGGINGS)));
+    public static final Item S_LEGGINGS = registerItem("s_leggings",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.S_ARMOR, ArmorType.LEGGINGS)));
+    public static final Item G_LEGGINGS = registerItem("g_leggings",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.G_ARMOR, ArmorType.LEGGINGS)));
+    public static final Item C_LEGGINGS = registerItem("c_leggings",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.C_ARMOR, ArmorType.LEGGINGS)));
 
-    public static final Item S_BOOTS = registerItem("s_boots",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.BOOTS)));
-    public static final Item G_BOOTS = registerItem("g_boots",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.BOOTS)));
-    public static final Item C_BOOTS = registerItem("c_boots",properties -> new Item(properties.humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.BOOTS)));
+    public static final Item S_BOOTS = registerItem("s_boots",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.S_ARMOR, ArmorType.BOOTS)));
+    public static final Item G_BOOTS = registerItem("g_boots",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.G_ARMOR, ArmorType.BOOTS)));
+    public static final Item C_BOOTS = registerItem("c_boots",properties -> new Item(properties.humanoidArmor(ModArmorMaterials.C_ARMOR, ArmorType.BOOTS)));
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
         return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name),
@@ -122,46 +122,6 @@ public class ModItems {
 
     public static void registerModItems() {
         net.lapointep.paulsmod.PaulsMod.LOGGER.info("Registering Mod Items for " + MOD_ID);
-/*
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
-
-            output.accept(STAFF);
-            output.accept(AM_STAFF);
-            output.accept(DI_STAFF);
-            output.accept(EM_STAFF);
-            output.accept(END_STAFF);
-            output.accept(ONE_RING);
-            output.accept(DWARVEN_RING);
-            output.accept(ELVEN_RING);
-
-            output.accept(WRENCH);
-            output.accept(BANDAGE);
-
-            output.accept(COPPER_POWDER);
-            output.accept(IRON_POWDER);
-            output.accept(UNSTABLE_POWDER);
-            output.accept(LAVA_POWDER);
-            output.accept(NETHER_POWDER);
-            output.accept(WATER_POWDER);
-            output.accept(DIRT_POWDER);
-            output.accept(STONE_POWDER);
-            output.accept(SCULK_POWDER);
-
-            output.accept(FLOUR);
-            output.accept(WAFFLE_MIX);
-            output.accept(TELEPORTER_ARROW);
-            output.accept(TRAVELING_STONE);
-
-            //output.accept(PILLAR);
-            output.accept(TELEPORTER);
-            output.accept(FUELER);
-            output.accept(RECIEVER);
-            output.accept(HELPER);
-            output.accept(OSC);
-            output.accept(STICKYNOTE);
-            output.accept(CAMO);
-            output.accept(ModBlocks.LAVA_CORE);
-        });*/
     }
 
     public static ResourceKey<Item> getRK(Item item) {

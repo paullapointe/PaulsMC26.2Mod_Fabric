@@ -3,6 +3,7 @@ package net.lapointep.paulsmod.datagen;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.lapointep.paulsmod.block.ModBlocks;
+import net.lapointep.paulsmod.item.ModArmorMaterials;
 import net.lapointep.paulsmod.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -131,25 +132,24 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.WRAPPING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CLAY_PLATE, ModelTemplates.FLAT_ITEM);
 
-
         itemModelGenerators.declareCustomModelItem(ModItems.POT);
         itemModelGenerators.declareCustomModelItem(ModItems.PAN);
 
-        itemModelGenerators.declareCustomModelItem(ModItems.S_HELMET);
-        itemModelGenerators.declareCustomModelItem(ModItems.G_HELMET);
-        itemModelGenerators.declareCustomModelItem(ModItems.C_HELMET);
+        itemModelGenerators.generateTrimmableItem(ModItems.S_HELMET, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_HELMET, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.S_CHESTPLATE, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.S_LEGGINGS, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.S_BOOTS, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
 
-        itemModelGenerators.declareCustomModelItem(ModItems.S_CHESTPLATE);
-        itemModelGenerators.declareCustomModelItem(ModItems.G_CHESTPLATE);
-        itemModelGenerators.declareCustomModelItem(ModItems.C_CHESTPLATE);
+        itemModelGenerators.generateTrimmableItem(ModItems.C_HELMET, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_HELMET, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.C_CHESTPLATE, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.C_LEGGINGS, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.C_BOOTS, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
 
-        itemModelGenerators.declareCustomModelItem(ModItems.S_LEGGINGS);
-        itemModelGenerators.declareCustomModelItem(ModItems.G_LEGGINGS);
-        itemModelGenerators.declareCustomModelItem(ModItems.C_LEGGINGS);
+        itemModelGenerators.generateTrimmableItem(ModItems.G_HELMET, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_HELMET, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.G_CHESTPLATE, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.G_LEGGINGS, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.G_BOOTS, ModArmorMaterials.S_ARMOR.assetId(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
 
-        itemModelGenerators.declareCustomModelItem(ModItems.S_BOOTS);
-        itemModelGenerators.declareCustomModelItem(ModItems.G_BOOTS);
-        itemModelGenerators.declareCustomModelItem(ModItems.C_BOOTS);
 
     }
 }

@@ -143,6 +143,19 @@ public class PaulsCommon {
         }
     }
 
+    public static boolean setFire(ServerLevel level, BlockPos pos) {
+        if (!level.getBlockState(pos).canBeReplaced()) {
+            return false;
+        }
+
+        BlockState fireState = BaseFireBlock.getState(level, pos);
+        if (!fireState.canSurvive(level, pos)) {
+            return false;
+        }
+
+        return level.setBlockAndUpdate(pos, fireState);
+    }
+
     public static int countAdjacentLava(BlockGetter level, BlockPos pos) {
         int count = 0;
         for (Direction direction : Direction.values()) {
@@ -1035,6 +1048,7 @@ public class PaulsCommon {
                 stack.is(Items.CALCITE) ||
                 stack.is(Items.GLASS) ||
                 stack.is(Items.MAGMA_BLOCK) ||
+                stack.is(Items.OBSIDIAN) ||
                 stack.is(ConventionalItemTags.GLASS_BLOCKS) ||
                 stack.is(ConventionalItemTags.GLASS_PANES) ||
                 stack.is(ConventionalItemTags.GLASS_PANES_COLORLESS) ||

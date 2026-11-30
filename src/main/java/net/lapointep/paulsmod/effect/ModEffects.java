@@ -9,8 +9,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import java.util.function.Supplier;
-
 public class ModEffects {
 
     public static final MobEffect LAPIS_COLA_EFFECT = register("lapis_cola_effect", new LapisColaEffect(MobEffectCategory.HARMFUL, 0xFFFFFF));
@@ -27,6 +25,7 @@ public class ModEffects {
     public static final MobEffect INCREASED_HEALTH = register("increased_health", new IncreasedHealthEffect(MobEffectCategory.BENEFICIAL, 0xFF0000));
     public static final MobEffect INCREASED_SPEED = register("increased_speed", new IncreasedSpeedEffect(MobEffectCategory.BENEFICIAL, 0x00FF00));
     public static final MobEffect PROTECTION = register("protection", new ProtectionEffect(MobEffectCategory.BENEFICIAL, 0xFFFF00));
+    public static final MobEffect DOUBLE_HEALTH = register("s_armor", new SArmorEffect(MobEffectCategory.BENEFICIAL, 0xFF0000));
   //  public static final MobEffect FABULOUS_HAIR = register("fabulous_hair", new FabulousHairEffect(MobEffectCategory.BENEFICIAL, 0xFF69B4));
   //  public static final MobEffect INVISIBILITY = register("invisibility", new InvisibilityEffect(MobEffectCategory.BENEFICIAL, 0xFFFFFF));
 
