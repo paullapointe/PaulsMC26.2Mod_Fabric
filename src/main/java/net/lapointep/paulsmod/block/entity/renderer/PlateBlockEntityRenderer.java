@@ -34,8 +34,10 @@ public class PlateBlockEntityRenderer implements BlockEntityRenderer<PlateBlockE
 
         state.level = blockEntity.getLevel();
 
-        itemModelResolver.updateForTopItem(state.itemStackRenderState,
-                blockEntity.getTheItem(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
+        for (int i = 0; i < 4; i++) {
+            itemModelResolver.updateForTopItem(state.itemStackRenderStates[i],
+                    blockEntity.getItem(i), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
+        }
     }
 
     @Override
@@ -43,11 +45,26 @@ public class PlateBlockEntityRenderer implements BlockEntityRenderer<PlateBlockE
                        SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
 
-        poseStack.translate(0.5f, 0.1f, 0.5f);
-        poseStack.scale(0.5f, 0.5f, 0.5f);
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90.0f));
+        float scale = 0.25f;
+        float offset = 0.15f;
+        float y_offset = 0.10f;
+        // Position items in a 2x2 grid
+        float[][] positions = {
+                {-offset, -offset},
+                {offset, -offset},
+                {-offset, offset},
+                {offset, offset}
+        };
 
-        state.itemStackRenderState.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        for (int i = 0; i < 4; i++) {
+            poseStack.pushPose();
+            poseStack.translate(0.5f + positions[i][0], y_offset, 0.5f + positions[i][1]);
+            poseStack.scale(scale, scale, scale);
+            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0f));
+
+            state.itemStackRenderStates[i].submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            poseStack.popPose();
+        }
 
         poseStack.popPose();
     }

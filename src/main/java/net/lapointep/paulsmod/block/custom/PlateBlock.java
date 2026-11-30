@@ -51,27 +51,31 @@ public class PlateBlock extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof PlateBlockEntity plateBlockEntity) {
                 ItemStack stackInHand = player.getItemInHand(InteractionHand.MAIN_HAND);
-                ItemStack stackInPlate = plateBlockEntity.getItem(0);
 
-                if (stackInPlate.isEmpty() && !stackInHand.isEmpty()) {
-                    // Place item
-                    PaulsMod.LOGGER.info("Placing item in plate");
-                    plateBlockEntity.setItem(0, stackInHand.split(1));
-                    plateBlockEntity.setChanged();
-                    return InteractionResult.SUCCESS;
-                } else if (!stackInPlate.isEmpty()) {
-                    // Take item
-                    if (stackInHand.isEmpty()) {
-                        PaulsMod.LOGGER.info("Taking item from plate");
-                        player.setItemInHand(InteractionHand.MAIN_HAND, plateBlockEntity.removeItem(0, 1));
-                    } else {
-                        ItemStack removedItem = plateBlockEntity.removeItem(0, 1);
-                        if (!player.getInventory().add(removedItem)) {
-                            player.drop(removedItem, false);
+                if (!stackInHand.isEmpty()) {
+                    // Place item in first empty slot
+                    for (int i = 0; i < plateBlockEntity.getContainerSize(); i++) {
+                        if (plateBlockEntity.getItem(i).isEmpty()) {
+                            PaulsMod.LOGGER.info("Placing item in plate slot {}", i);
+                            plateBlockEntity.setItem(i, stackInHand.split(1));
+                            plateBlockEntity.setChanged();
+                            return InteractionResult.SUCCESS;
                         }
                     }
-                    plateBlockEntity.setChanged();
-                    return InteractionResult.SUCCESS;
+                } else {
+                    // Hand is empty, take item from first non-empty slot
+                    for (int i = 0; i < plateBlockEntity.getContainerSize(); i++) {
+                        ItemStack stackInPlate = plateBlockEntity.getItem(i);
+                        if (!stackInPlate.isEmpty()) {
+                            PaulsMod.LOGGER.info("Taking item from plate slot {}", i);
+                            ItemStack removedItem = plateBlockEntity.removeItem(i, 1);
+                            if (!player.getInventory().add(removedItem)) {
+                                player.drop(removedItem, false);
+                            }
+                            plateBlockEntity.setChanged();
+                            return InteractionResult.SUCCESS;
+                        }
+                    }
                 }
             }
         }

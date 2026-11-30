@@ -7,43 +7,48 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.ticks.ContainerSingleItem;
 import org.jspecify.annotations.Nullable;
 
 
 
-public class PlateBlockEntity extends BlockEntity implements ContainerSingleItem.BlockContainerSingleItem {
-    public NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
+public class PlateBlockEntity extends BlockEntity implements Container {
+    public NonNullList<ItemStack> inventory = NonNullList.withSize(4, ItemStack.EMPTY);
     public PlateBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.PLATE, worldPosition, blockState);
     }
 
     @Override
-    public BlockEntity getContainerBlockEntity() {
-        return this;
+    public int getContainerSize() {
+        return this.inventory.size();
     }
 
     @Override
-    public ItemStack getTheItem() {
-        return inventory.getFirst();
+    public boolean isEmpty() {
+        for (ItemStack itemstack : this.inventory) {
+            if (!itemstack.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
-    public void setTheItem(ItemStack itemStack) {
-        inventory.set(0, itemStack.copyWithCount(1));
-        setChanged();
+    public ItemStack getItem(int slot) {
+        return inventory.get(slot);
     }
 
     @Override
     public ItemStack removeItem(int slot, int amount) {
-        ItemStack result = ContainerSingleItem.BlockContainerSingleItem.super.removeItem(slot, amount);
+        ItemStack result = ContainerHelper.removeItem(this.inventory, slot, amount);
         if (!result.isEmpty()) {
             setChanged();
         }
@@ -51,8 +56,28 @@ public class PlateBlockEntity extends BlockEntity implements ContainerSingleItem
     }
 
     @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return ContainerHelper.takeItem(this.inventory, slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        this.inventory.set(slot, stack);
+        if (stack.getCount() > this.getMaxStackSize()) {
+            stack.setCount(this.getMaxStackSize());
+        }
+        setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
+    }
+
+    @Override
     public void clearContent() {
-        inventory.set(0, ItemStack.EMPTY);
+        this.inventory.clear();
+        setChanged();
     }
 
     public void drops() {

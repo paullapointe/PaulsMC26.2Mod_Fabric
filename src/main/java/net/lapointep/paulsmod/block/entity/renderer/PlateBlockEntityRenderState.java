@@ -8,5 +8,10 @@ public class PlateBlockEntityRenderState extends BlockEntityRenderState {
     public Level level;
     public float rotation;
 
-    final ItemStackRenderState itemStackRenderState = new ItemStackRenderState();
+    final ItemStackRenderState[] itemStackRenderStates = new ItemStackRenderState[]{
+            new ItemStackRenderState(),
+            new ItemStackRenderState(),
+            new ItemStackRenderState(),
+            new ItemStackRenderState()
+    };
 }
